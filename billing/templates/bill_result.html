@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Billing Page</title>
+
+<style>
+
+.container{
+    width:800px;
+    margin:auto;
+    border:1px solid black;
+    padding:30px;
+}
+
+table{
+    width:100%;
+    border-collapse: collapse;
+}
+
+table, th, td{
+    border:1px solid black;
+    padding:5px;
+    text-align:center;
+}
+
+.right{
+    text-align:right;
+    margin-top:20px;
+}
+
+hr{
+    margin-top:40px;
+}
+
+.deno{
+    text-align:center;
+    margin-top:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+<div class="container">
+<h3 style="text-align:center;">Billing Page</h3>
+<p><b>Customer Email :</b> {{ bill.customer_email }}</p>
+<h4>Bill section</h4>
+<table>
+
+<tr>
+<th>Product ID</th>
+<th>Unit Price</th>
+<th>Quantity</th>
+<th>Purchase price</th>
+<th>Tax %</th>
+<th>Total price of item</th>
+</tr>
+
+{% for item in items %}
+<tr>
+<td>{{ item.product.product_id }}</td>
+<td>{{ item.product.price }}</td>
+<td>{{ item.quantity }}</td>
+<td>{{ item.purchase_price }}</td>
+<td>{{ item.product.tax_percentage }}</td>
+<td>{{ item.total_price }}</td>
+</tr>
+{% endfor %}
+</table>
+<div class="right">
+<p>Total price without tax : {{ total_without_tax }}</p>
+<p>Total tax payable : {{ total_tax }}</p>
+<p>Net price of the purchased item : {{ bill.total_amount }}</p>
+<p>Rounded down value : {{ rounded_value }}</p>
+<p><b>Balance payable to the customer : {{ balance }}</b></p>
+</div>
+<hr>
+<div class="deno">
+<h4>Balance Denomination :</h4>
+{% for key,value in denominations.items %}
+<p>{{ key }} : {{ value }}</p>
+{% endfor %}
+</div>
+</div>
+</body>
+</html>

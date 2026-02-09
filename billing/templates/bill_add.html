@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Billing Page</title>
+
+    <style>
+        .container{
+            width:600px;
+            margin:auto;
+            border:1px solid black;
+            padding:20px;
+        }
+
+        .row{
+            margin-bottom:15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+<h3>Billing Page</h3>
+<form method="POST">
+    {% csrf_token %}
+<div class="row">
+    Customer Email:
+    {{ form.customer_email }}
+</div>
+<h4>Bill Section</h4>
+<div id="product-section">
+    <input type="text" name="product_id[]" placeholder="Product ID">
+    <input type="number" name="quantity[]" placeholder="Quantity">
+</div>
+<br>
+<button type="button" onclick="addProduct()">Add New</button>
+<hr>
+<h4>Denominations</h4>
+500 <input type="number" name="deno_500"><br>
+50 <input type="number" name="deno_50"><br>
+20 <input type="number" name="deno_20"><br>
+10 <input type="number" name="deno_10"><br>
+5 <input type="number" name="deno_5"><br>
+2 <input type="number" name="deno_2"><br>
+1 <input type="number" name="deno_1"><br>
+<br>
+Cash paid by customer:
+{{ form.paid_amount }}
+<br><br>
+<button type="submit">Generate Bill</button>
+</form>
+</div>
+
+
+<script>
+function addProduct(){
+
+    let html = `
+        <br>
+        <input type="text" name="product_id[]" placeholder="Product ID">
+        <input type="number" name="quantity[]" placeholder="Quantity">
+    `;
+
+    document.getElementById("product-section").innerHTML += html;
+}
+</script>
+
+</body>
+</html>

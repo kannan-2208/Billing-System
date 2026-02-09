@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Bills</title>
+</head>
+
+<body>
+
+<h3>All Bills</h3>
+
+<table border="1">
+
+<tr>
+<th>ID</th>
+<th>Email</th>
+<th>Total Amount</th>
+<th>Paid Amount</th>
+<th>View</th>
+</tr>
+
+{% for bill in all_bill_data %}
+
+<tr>
+<td>{{ bill.id }}</td>
+<td>{{ bill.customer_email }}</td>
+<td>{{ bill.total_amount }}</td>
+<td>{{ bill.paid_amount }}</td>
+<td>
+<a href="/bill-result/{{ bill.id }}/">Open Bill</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+
+</body>
+</html>
